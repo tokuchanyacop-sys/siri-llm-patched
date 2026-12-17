@@ -1,0 +1,10 @@
+#!name=SRD2 Local Response
+#!desc=本地即时 GET、POST 与延迟对照。测试后停用。
+#!version=2.0.0
+
+[Script]
+SRD2Page = type=http-request,pattern=^https:\/\/oauth2-open\.qianwen\.com\/sr-delay-v2\/$,script-path=https://raw.githubusercontent.com/tokuchanyacop-sys/siri-llm-patched/a7d3254d150197e58ebf9610e0e5f60be6476f63/diagnostics/sr-delay/SRD2.js,requires-body=true,max-size=262144,timeout=180,engine=webview
+SRD2Probe = type=http-request,pattern=^https:\/\/oauth2-open\.qianwen\.com\/sr-delay-v2\/probe$,script-path=https://raw.githubusercontent.com/tokuchanyacop-sys/siri-llm-patched/a7d3254d150197e58ebf9610e0e5f60be6476f63/diagnostics/sr-delay/SRD2.js,requires-body=true,max-size=262144,timeout=180,engine=webview
+
+[MITM]
+hostname = %APPEND% oauth2-open.qianwen.com
