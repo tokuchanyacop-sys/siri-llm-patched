@@ -1,0 +1,9 @@
+#!name=SR Local Delay 5-20
+#!desc=Local synthetic responses only. Disable after test.
+#!version=1.0.0
+
+[Script]
+SRLocalDelay = type=http-request,pattern=^https:\/\/oauth2-open\.qianwen\.com\/sr-delay-90b1634f\/(?:api\/(?:5|9|12|20))?$,script-path=https://raw.githubusercontent.com/tokuchanyacop-sys/siri-llm-patched/09036681dc06209bd3d56e6920cca6923abe0b62/diagnostics/sr-delay/SRLocalDelay.js,requires-body=true,max-size=262144,timeout=180,engine=webview
+
+[MITM]
+hostname = %APPEND% oauth2-open.qianwen.com
