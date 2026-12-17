@@ -1,0 +1,10 @@
+#!name=SRD3 Callback Survival
+#!desc=本地验证浏览器报错后脚本能否继续写入标记，另测 $done 后回调。测完停用。
+#!version=3.0.0
+
+[Script]
+SRD3Page = type=http-request,pattern=^https:\/\/oauth2-open\.qianwen\.com\/sr-delay-v3\/$,script-path=https://raw.githubusercontent.com/tokuchanyacop-sys/siri-llm-patched/47b3f2dd95ac042b1e6c16931942b5cc5717c891/diagnostics/sr-delay/SRD3.js,requires-body=true,max-size=262144,timeout=180,engine=webview
+SRD3Probe = type=http-request,pattern=^https:\/\/oauth2-open\.qianwen\.com\/sr-delay-v3\/probe$,script-path=https://raw.githubusercontent.com/tokuchanyacop-sys/siri-llm-patched/47b3f2dd95ac042b1e6c16931942b5cc5717c891/diagnostics/sr-delay/SRD3.js,requires-body=true,max-size=262144,timeout=180,engine=webview
+
+[MITM]
+hostname = %APPEND% oauth2-open.qianwen.com
