@@ -1,0 +1,16 @@
+#!name=Siri 大模型 · 异步测试版 3
+#!desc=停用旧版后单独启用。面板点「开始零模型自检」观察提前应答后的回调。真实绘图可能计费。
+#!author=baby
+#!system=ios
+#!category=AI
+#!version=1.7.0-async.3
+
+[Script]
+SiriLLM.request = type=http-request,pattern=^https:\/\/prod-yabuli\.qianwen\.com\/v1\/sessions\/(?:[\w-]+\/)?responses(?:\?.*)?$,script-path=https://raw.githubusercontent.com/tokuchanyacop-sys/siri-llm-patched/4e42fa7a1da5b33b550e0ab904550d544d008e09/dist/SiriLLM.request.js,requires-body=true,max-size=4194304,timeout=120,engine=webview
+SiriLLM.account = type=http-request,pattern=^https:\/\/oauth2-open\.qianwen\.com\/gateway\/oauth2\/me(?:\?.*)?$,script-path=https://raw.githubusercontent.com/tokuchanyacop-sys/siri-llm-patched/4e42fa7a1da5b33b550e0ab904550d544d008e09/dist/SiriLLM.account.js,timeout=30,engine=webview
+SiriLLM.image = type=http-request,pattern=^https:\/\/yabuli-sh-prod\.oss-cn-shanghai\.aliyuncs\.com\/yabuli\/image-generation\/prod\/final\/siri-llm\/[0-9a-f]+\.(?:png|jpg|webp)(?:\?.*)?$,script-path=https://raw.githubusercontent.com/tokuchanyacop-sys/siri-llm-patched/4e42fa7a1da5b33b550e0ab904550d544d008e09/dist/SiriLLM.image.js,binary-body-mode=1,timeout=30,engine=webview
+SiriLLM.read = type=http-request,pattern=^https:\/\/oauth2-open\.qianwen\.com\/siri-llm\/api\/(?:status|part|release)$,script-path=https://raw.githubusercontent.com/tokuchanyacop-sys/siri-llm-patched/4e42fa7a1da5b33b550e0ab904550d544d008e09/async-v3/SiriLLM.read.js,requires-body=true,max-size=262144,timeout=30,engine=webview
+SiriLLM.web = type=http-request,pattern=^https:\/\/oauth2-open\.qianwen\.com(?:\/gateway\/oauth\/banned(?:\?.*)?|\/siri-llm\/(?!api\/(?:status|part|release)$).*)$,script-path=https://raw.githubusercontent.com/tokuchanyacop-sys/siri-llm-patched/4e42fa7a1da5b33b550e0ab904550d544d008e09/async-v3/SiriLLM.web.js,requires-body=true,max-size=262144,timeout=180,engine=webview
+
+[MITM]
+hostname = %APPEND% prod-yabuli.qianwen.com, oauth2-open.qianwen.com, yabuli-sh-prod.oss-cn-shanghai.aliyuncs.com
